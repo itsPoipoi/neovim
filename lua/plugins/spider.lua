@@ -1,3 +1,9 @@
+-- UTF-8 support: nvim-spider uses the `luautf8` rock when available
+-- (installed with `luarocks --lua-version 5.1 --local install luautf8`).
+-- That makes %w/%l/%u/%p Unicode-aware (é, À, ’ ...), so spider's default
+-- patterns work as-is.
+package.cpath = package.cpath .. ";" .. vim.fn.expand("~/.luarocks/lib/lua/5.1/?.so")
+
 return {
   {
     "chrisgrieser/nvim-spider",
